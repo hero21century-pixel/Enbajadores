@@ -1,0 +1,449 @@
+:root {
+            /* Основна палітра кольорів */
+            --primary-bg-dark: #1a1a1a; /* Дуже темний фон */
+            --secondary-bg-dark: #2a2a2a; /* Трохи світліший темний фон для секцій */
+            --text-light: #f0f0f0; /* Світлий текст */
+            --accent-gold: #e5b800; /* Золотий акцент */
+            --accent-gold-hover: #ffcf33; /* Золотий акцент при наведенні */
+            --border-dark: rgba(255, 255, 255, 0.1); /* Тонка світла рамка на темному */
+            --shadow-dark: rgba(0, 0, 0, 0.5); /* Тінь для елементів */
+
+            /* Фентезійні шрифти */
+            --font-fancy: 'Cinzel Decorative', serif; /* Для заголовків */
+            --font-body: 'Lora', serif; /* Для основного тексту */
+        }
+
+        /* Загальні стилі */
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            color: var(--text-light);
+            background-color: var(--primary-bg-dark);
+            line-height: 1.6;
+            overflow-x: hidden; /* Запобігає горизонтальному скролу */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-fancy);
+            color: var(--text-light);
+            text-shadow: 2px 2px 4px var(--shadow-dark);
+        }
+
+        a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-gold-hover);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 5px;
+            font-family: var(--font-body);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px var(--shadow-dark);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--primary-bg-dark);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            border-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px var(--shadow-dark);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(229, 184, 0, 0.1);
+            color: var(--accent-gold-hover);
+            border-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px var(--shadow-dark);
+        }
+
+        /* Хедер (Навігація) */
+        .main-header {
+            position: fixed; /* Фіксований хедер при прокрутці */
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.8); /* Напівпрозорий темний фон */
+            backdrop-filter: blur(5px); /* Ефект розмиття */
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-dark);
+            box-shadow: 0 2px 10px var(--shadow-dark);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+Embajadores De La Suerte, [23.11.2025 11:15]
+.logo {
+            font-family: var(--font-fancy);
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+
+        .main-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .main-nav ul li {
+            margin-left: 30px;
+        }
+
+        .main-nav ul li a {
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .main-nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Секція Героя (Hero Section) */
+        .hero-section {
+            position: relative;
+            height: 100vh; /* Висота екрану */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('Back_Main.jpg') no-repeat center center/cover; /* ЗАМІНІТЬ НА ВАШЕ ЗОБРАЖЕННЯ */
+            filter: brightness(0.7) contrast(1.1); /* Затемнення та контраст для кращої читабельності тексту */
+            transform: scale(1.05); /* Легке збільшення для ефекту паралаксу */
+            z-index: -1;
+        }
+
+        .hero-content {
+            z-index: 10;
+            max-width: 800px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4); /* Напівпрозорий фон для контенту */
+            border-radius: 10px;
+            box-shadow: 0 8px 30px var(--shadow-dark);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5em; /* Дуже великий заголовок */
+            margin-bottom: 10px;
+            line-height: 1.1;
+            color: var(--accent-gold);
+            text-shadow: 3px 3px 6px var(--shadow-dark);
+        }
+
+        .hero-content p {
+            font-size: 1.4em;
+            margin-bottom: 30px;
+            font-family: var(--font-body);
+            font-style: italic;
+            text-shadow: 1px 1px 3px var(--shadow-dark);
+        }
+
+        /* Анімації */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Секція "Особливості" */
+        .features-section {
+            background-color: var(--secondary-bg-dark);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            z-index: 5; /* Щоб була над фоном */
+            border-top: 1px solid var(--border-dark);
+            border-bottom: 1px solid var(--border-dark);
+            box-shadow: inset 0 5px 15px var(--shadow-dark), inset 0 -5px 15px var(--shadow-dark);
+        }
+
+        .features-section h2 {
+            font-size: 3em;
+            margin-bottom: 60px;
+            color: var(--accent-gold);
+        }
+
+        .features-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 40px;
+            flex-wrap: wrap; /* Дозволяє елементам переноситися на новий рядок на менших екранах */
+        }
+
+Embajadores De La Suerte, [23.11.2025 11:15]
+.feature-item {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-dark);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px var(--shadow-dark);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+
+        .feature-item .icon {
+            font-size: 3.5em;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+
+        .feature-item h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: var(--accent-gold-hover);
+        }
+
+        .feature-item p {
+            font-size: 1.1em;
+            color: var(--text-light);
+        }
+
+        /* Секція "Відгуки та Соцмережі" */
+        .review-social-section {
+            padding: 80px 0;
+            background-color: var(--primary-bg-dark); /* Темніший фон */
+            text-align: center;
+        }
+
+        .review-social-section h2 {
+            font-size: 3em;
+            margin-bottom: 60px;
+            color: var(--accent-gold);
+        }
+
+        .content-grid {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start; /* Вирівнювання по верхньому краю */
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .review-card {
+            flex: 2; /* Відгук займатиме більше місця */
+            min-width: 300px;
+            max-width: 600px;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-dark);
+            text-align: left;
+            position: relative;
+            box-shadow: 0 5px 20px var(--shadow-dark);
+        }
+
+        .review-card::before, .review-card::after {
+            font-family: var(--font-fancy);
+            font-size: 5em;
+            color: rgba(229, 184, 0, 0.3); /* Напівпрозорий акцент */
+            position: absolute;
+            line-height: 1;
+        }
+        .review-card::before {
+            content: "“";
+            top: 10px;
+            left: 10px;
+        }
+        .review-card::after {
+            content: "”";
+            bottom: 10px;
+            right: 10px;
+        }
+
+        .review-card p {
+            font-size: 1.2em;
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--text-light);
+            position: relative; /* Щоб текст був над псевдоелементами */
+            z-index: 1;
+        }
+
+        .review-card .author {
+            font-weight: bold;
+            color: var(--accent-gold-hover);
+            display: block;
+            text-align: right;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-media-block {
+            flex: 1; /* Соцмережі займатимуть менше місця */
+            min-width: 250px;
+            max-width: 300px;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-dark);
+            box-shadow: 0 5px 20px var(--shadow-dark);
+        }
+
+        .social-media-block h3 {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            color: var(--accent-gold-hover);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icons a {
+            font-size: 2.5em;
+            color: var(--text-light);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-gold-hover);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+Embajadores De La Suerte, [23.11.2025 11:15]
+/* Футер */
+        .main-footer {
+            background-color: var(--secondary-bg-dark);
+            color: rgba(240, 240, 240, 0.7);
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9em;
+            border-top: 1px solid var(--border-dark);
+            box-shadow: inset 0 5px 15px var(--shadow-dark);
+        }
+
+        /* Медіа-запити для адаптивності */
+        @media (max-width: 992px) {
+            .main-nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            .main-nav ul li {
+                margin: 10px 0;
+            }
+            .hero-content h1 {
+                font-size: 3.5em;
+            }
+            .hero-content p {
+                font-size: 1.2em;
+            }
+            .features-grid, .content-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .feature-item, .review-card, .social-media-block {
+                max-width: 90%;
+            }
+            .review-card::before, .review-card::after {
+                font-size: 4em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-header .container {
+                flex-direction: column;
+            }
+            .logo {
+                margin-bottom: 15px;
+            }
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+            .hero-content p {
+                font-size: 1em;
+            }
+            .btn {
+                padding: 10px 20px;
+                margin: 5px;
+            }
+            .features-section h2, .review-social-section h2 {
+                font-size: 2.2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-nav ul li {
+                margin: 5px 0;
+            }
+            .hero-content h1 {
+                font-size: 2em;
+            }
+            .hero-content p {
+                font-size: 0.9em;
+            }
+        }
